@@ -1,0 +1,5 @@
+subject_code,subject_name,date,start_time,end_time,department,year,semester
+SE202,Software Engineering,2024-05-10,10:00,13:00,School of Computing,3,5
+AI301,Artificial Intelligence,2024-05-12,14:00,17:00,School of Computing,4,7
+CYB400,Cyber Security,2024-05-15,10:00,13:00,School of Computing,4,8
+DB101,Database Systems,2024-05-18,14:00,17:00,School of Computing,2,3
