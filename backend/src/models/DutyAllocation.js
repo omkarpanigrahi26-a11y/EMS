@@ -8,6 +8,16 @@ module.exports = (sequelize, DataTypes) => {
       type: DataTypes.ENUM('invigilator', 'chief_invigilator', 'flying_squad'),
       defaultValue: 'invigilator'
     },
+    // New: distinguishes the allocation type in the multi-pass engine
+    role_type: {
+      type: DataTypes.ENUM('Primary Invigilator', 'Reliever'),
+      defaultValue: 'Primary Invigilator'
+    },
+    // Tracks if this slot was filled via the emergency buffer pool (Pass 2)
+    is_buffer_assignment: {
+      type: DataTypes.BOOLEAN,
+      defaultValue: false
+    },
     is_manual: { type: DataTypes.BOOLEAN, defaultValue: false },
     status: { 
       type: DataTypes.ENUM('assigned', 'confirmed', 'absent', 'replaced'),

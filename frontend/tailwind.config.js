@@ -4,15 +4,29 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary:  { DEFAULT: '#2563EB', dark: '#1d4ed8', light: '#dbeafe' },
-        sidebar:  '#1e293b',
-        surface:  '#f8fafc',
+        primary: {
+          DEFAULT: '#EA580C', // Terracotta / Burnt Orange (orange-600)
+          dark: '#C2410C',    // orange-700
+          light: '#FFEDD5',   // orange-100
+        },
+        accent: {
+          DEFAULT: '#D97706', // Amber-600
+          light: '#FEF3C7',   // Amber-100
+        },
+        stone: {
+          50: '#FAFAF9',
+          100: '#F5F5F4',
+          200: '#E7E5E4',
+          800: '#292524',
+        }
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif']
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        serif: ['Georgia', 'serif'],
       },
       boxShadow: {
-        card: '0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06)'
+        card: '0 4px 6px -1px rgba(120, 113, 108, 0.1), 0 2px 4px -2px rgba(120, 113, 108, 0.05)',
+        'soft-warm': '0 10px 15px -3px rgba(120, 113, 108, 0.1), 0 4px 6px -4px rgba(120, 113, 108, 0.05)'
       }
     }
   },

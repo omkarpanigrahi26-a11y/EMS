@@ -19,8 +19,10 @@ import CoordDashboard from '../pages/coordinator/Dashboard';
 import DataIngestion from '../pages/coordinator/DataIngestion';
 import RoomManagement from '../pages/coordinator/RoomManagement';
 import PreferenceEngine from '../pages/coordinator/PreferenceEngine';
+import PreferenceApprovalBoard from '../pages/coordinator/PreferenceApprovalBoard';
 import AllocationBoard from '../pages/coordinator/AllocationBoard';
 import ExceptionHandler from '../pages/coordinator/ExceptionHandler';
+import SeatingArrangement from '../pages/coordinator/SeatingArrangement';
 
 // Faculty Pages
 import FacultyDashboard from '../pages/faculty/Dashboard';
@@ -94,12 +96,14 @@ const AppRoutes = () => {
           </ProtectedRoute>
         }
       >
-        <Route path="dashboard"   element={<CoordDashboard />} />
-        <Route path="ingestion"   element={<DataIngestion />} />
-        <Route path="rooms"       element={<RoomManagement />} />
-        <Route path="preferences" element={<PreferenceEngine />} />
-        <Route path="allocation"  element={<AllocationBoard />} />
-        <Route path="exceptions"  element={<ExceptionHandler />} />
+        <Route path="dashboard"        element={<CoordDashboard />} />
+        <Route path="ingestion"        element={<DataIngestion />} />
+        <Route path="rooms"            element={<RoomManagement />} />
+        <Route path="preferences"      element={<PreferenceEngine />} />
+        <Route path="preference-board" element={<PreferenceApprovalBoard />} />
+        <Route path="allocation"       element={<AllocationBoard />} />
+        <Route path="exceptions"       element={<ExceptionHandler />} />
+        <Route path="seating"          element={<SeatingArrangement />} />
       </Route>
 
       {/* Faculty routes */}

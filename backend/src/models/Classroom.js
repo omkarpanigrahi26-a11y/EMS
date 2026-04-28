@@ -37,6 +37,11 @@ module.exports = (sequelize, DataTypes) => {
     is_available: { 
       type: DataTypes.BOOLEAN, 
       defaultValue: true 
+    },
+    // Sequence number from CSV upload — allocation happens in this strict order
+    csv_sequence: {
+      type: DataTypes.INTEGER,
+      allowNull: true
     }
   }, { 
     tableName: 'classrooms', 

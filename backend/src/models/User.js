@@ -38,6 +38,21 @@ module.exports = (sequelize, DataTypes) => {
     duty_count: {
       type: DataTypes.INTEGER,
       defaultValue: 0
+    },
+    // Tracks duties under the standard quota (used for Pass 1 assignments)
+    standard_duty_count: {
+      type: DataTypes.INTEGER,
+      defaultValue: 0
+    },
+    // Emergency reserve pool – 4 extra duties per cycle, used in Pass 2 only
+    buffer_duties: {
+      type: DataTypes.INTEGER,
+      defaultValue: 4
+    },
+    // Credits earned by completing buffer duties, used to reduce standard quota in next cycle
+    buffer_credits: {
+      type: DataTypes.INTEGER,
+      defaultValue: 0
     }
   }, {
     tableName: 'users'

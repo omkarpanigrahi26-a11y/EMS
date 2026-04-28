@@ -42,13 +42,24 @@ const getMyPreferences = async (req, res, next) => {
 
 const submitPreference = async (req, res, next) => {
   try {
-    const { examId } = req.body;
+    const { examId, reason } = req.body;
     const facultyId = req.user.id;
 
-    await db.Preference.upsert({
-      faculty_id: facultyId,
-      exam_id: examId
+    // Check if preference already exists
+    const existing = await db.Preference.findOne({
+      where: { faculty_id: facultyId, exam_id: examId }
     });
+
+    if (existing) {
+      await existing.update({ reason, status: 'Pending' });
+    } else {
+      await db.Preference.create({
+        faculty_id: facultyId,
+        exam_id: examId,
+        reason: reason,
+        status: 'Pending'
+      });
+    }
 
     res.json({ success: true, message: 'Preference submitted successfully' });
   } catch (error) {

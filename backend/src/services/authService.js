@@ -11,8 +11,10 @@ const generateToken = (user) => {
 };
 
 const login = async (email, password) => {
+  const logger = require('../utils/logger');
+  logger.info(`Login attempt for: ${email}`);
   const user = await db.User.findOne({
-    where: { email, is_active: true }
+    where: { email: email.toLowerCase(), is_active: true }
   });
 
   if (!user) {

@@ -9,6 +9,8 @@ const {
   parseExamsCSV
 } = require('../utils/csvParser');
 const smartAlloc = require('../services/smartAllocationService');
+const multiPassAlloc = require('../services/multiPassAllocationService');
+const seqAlloc = require('../services/sequenceAllocationService');
 const emailService = require('../services/emailService');
 
 // ── Helper ──────────────────────────────────────────────────────
@@ -566,6 +568,7 @@ const getFacultyPreferences = async (req, res, next) => {
       date: p.exam?.date,
       time: p.exam ? `${p.exam.start_time} - ${p.exam.end_time}` : '',
       priority: p.priority,
+      status: p.status,
       note: p.note,
       submittedAt: p.createdAt
     }));
@@ -609,14 +612,182 @@ const sendPreferenceReminder = async (req, res, next) => {
   } catch (err) { next(err); }
 };
 
+const resetIngestedData = async (req, res, next) => {
+  try {
+    // We will clear out tables that are populated via CSV.
+    // Order matters due to foreign keys. Let's just DESTROY all.
+    await db.ActivityLog.destroy({ where: {} });
+    await db.AbsentRecord.destroy({ where: {} });
+    await db.SeatingPlan.destroy({ where: {} });
+    await db.DutyAllocation.destroy({ where: {} });
+    await db.Preference.destroy({ where: {} });
+    await db.Exam.destroy({ where: {} });
+    await db.Student.destroy({ where: {} });
+    await db.Classroom.destroy({ where: {} });
+    // For users, we only delete faculty to preserve admin/coordinator accounts
+    await db.User.destroy({ where: { role: 'faculty' } });
+
+    res.json({ success: true, message: 'All CSV ingested data has been wiped clean.' });
+  } catch (err) { next(err); }
+};
+
+const getStudents = async (req, res, next) => {
+  try {
+    const students = await db.Student.findAll({ order: [['roll_number', 'ASC']] });
+    res.json({ success: true, students });
+  } catch (err) { next(err); }
+};
+
+const getFaculty = async (req, res, next) => {
+  try {
+    const faculty = await db.User.findAll({ where: { role: 'faculty' }, order: [['name', 'ASC']] });
+    res.json({ success: true, faculty });
+  } catch (err) { next(err); }
+};
+
+const getExams = async (req, res, next) => {
+  try {
+    const exams = await db.Exam.findAll({ include: [{ model: db.Subject, as: 'subject' }], order: [['date', 'ASC']] });
+    res.json({ success: true, exams });
+  } catch (err) { next(err); }
+};
+
+// ═══════════════════════════════════════════════════════════════
+// MODULE 5.5 — Multi-Pass Auto-Allotment Engine
+// ═══════════════════════════════════════════════════════════════
+const runMultiPassAllocation = async (req, res, next) => {
+  try {
+    const { examId, dryRun } = req.body;
+    let result;
+    if (examId) {
+      result = await multiPassAlloc.runMultiPassAllocation(examId, req.user.id, !!dryRun);
+    } else {
+      result = await multiPassAlloc.runBulkMultiPassAllocation(req.user.id, !!dryRun);
+    }
+    res.json({ success: true, result });
+  } catch (err) { next(err); }
+};
+
+// ═══════════════════════════════════════════════════════════════
+// MODULE 5.6 — Preference Approval Loop (Coordinator Review)
+// ═══════════════════════════════════════════════════════════════
+
+const getPendingPreferences = async (req, res, next) => {
+  try {
+    const prefs = await db.Preference.findAll({
+      include: [
+        { model: db.User, as: 'faculty', attributes: ['id','name','email','designation','standard_duty_count','buffer_duties'] },
+        { model: db.Exam, as: 'exam', include: [{ model: db.Subject, as: 'subject' }] }
+      ],
+      order: [['createdAt', 'DESC']]
+    });
+    res.json({
+      success: true,
+      preferences: prefs.map(p => ({
+        id:          p.id,
+        status:      p.status,
+        reason:      p.reason,
+        note:        p.note,
+        faculty:     p.faculty,
+        exam: { id: p.exam?.id, date: p.exam?.date, start_time: p.exam?.start_time, subject: p.exam?.subject },
+        submittedAt: p.createdAt
+      }))
+    });
+  } catch (err) { next(err); }
+};
+
+const approvePreference = async (req, res, next) => {
+  try {
+    const { prefId } = req.params;
+    const pref = await db.Preference.findByPk(prefId);
+    if (!pref) return res.status(404).json({ success: false, message: 'Preference not found' });
+    await pref.update({ status: 'Approved', reviewed_by: req.user.id });
+    await db.ActivityLog.create({ user_id: req.user.id, action: 'APPROVE_PREFERENCE', entity: 'preferences', metadata: { prefId } });
+    res.json({ success: true, preference: pref });
+  } catch (err) { next(err); }
+};
+
+const rejectPreference = async (req, res, next) => {
+  try {
+    const { prefId } = req.params;
+    const pref = await db.Preference.findByPk(prefId);
+    if (!pref) return res.status(404).json({ success: false, message: 'Preference not found' });
+    await pref.update({ status: 'Rejected', reviewed_by: req.user.id });
+    await db.ActivityLog.create({ user_id: req.user.id, action: 'REJECT_PREFERENCE', entity: 'preferences', metadata: { prefId } });
+    res.json({ success: true, preference: pref });
+  } catch (err) { next(err); }
+};
+
+const approveAllPreferences = async (req, res, next) => {
+  try {
+    const [count] = await db.Preference.update(
+      { status: 'Approved', reviewed_by: req.user.id },
+      { where: { status: 'Pending' } }
+    );
+    await db.ActivityLog.create({ 
+      user_id: req.user.id, 
+      action: 'APPROVE_ALL_PREFERENCES', 
+      entity: 'preferences', 
+      metadata: { count } 
+    });
+    res.json({ success: true, message: `Successfully approved ${count} preferences.` });
+  } catch (err) { next(err); }
+};
+
+// ═══════════════════════════════════════════════════════════════
+// MODULE 5.7 — Sequence-Driven Allocation Engine (v2)
+// ═══════════════════════════════════════════════════════════════
+
+const runSequenceAllocation = async (req, res, next) => {
+  try {
+    const { examId, dryRun } = req.body;
+    const result = examId
+      ? await seqAlloc.runSequenceAllocation(examId, req.user.id, !!dryRun)
+      : await seqAlloc.runBulkSequenceAllocation(req.user.id, !!dryRun);
+    res.json({ success: true, result });
+  } catch (err) { next(err); }
+};
+
+// Student seat lookup (public-facing roll number search)
+const getStudentSeatInfo = async (req, res, next) => {
+  try {
+    const { rollNumber } = req.params;
+    const student = await db.Student.findOne({ where: { roll_number: rollNumber } });
+    if (!student) return res.status(404).json({ success: false, message: 'Student not found' });
+
+    const seats = await db.SeatingPlan.findAll({
+      where: { student_id: student.id },
+      include: [
+        { model: db.Classroom, as: 'classroom', attributes: ['raw_code','block_name','floor'] },
+        { model: db.Exam, as: 'exam', include: [{ model: db.Subject, as: 'subject' }] }
+      ]
+    });
+
+    res.json({
+      success: true,
+      student: { name: student.name, roll_number: student.roll_number, subject_code: student.subject_code },
+      seats: seats.map(s => ({
+        room_code:   s.classroom?.raw_code,
+        block_name:  s.classroom?.block_name,
+        seat_number: s.seat_number,
+        exam: { date: s.exam?.date, start_time: s.exam?.start_time, end_time: s.exam?.end_time, subject: s.exam?.subject }
+      }))
+    });
+  } catch (err) { next(err); }
+};
+
 module.exports = {
   getStats,
   ingestStudentsCSV,
   ingestFacultyCSV,
   ingestExamsCSV,
+  resetIngestedData,
   addStudent,
   addFaculty,
   addExam,
+  getStudents,
+  getFaculty,
+  getExams,
   getPreferenceWindow,
   togglePreferenceWindow,
   runSmartAllocation,
@@ -629,5 +800,12 @@ module.exports = {
   listMakeupExams,
   getAbsentStudents,
   getFacultyPreferences,
-  sendPreferenceReminder
+  sendPreferenceReminder,
+  runMultiPassAllocation,
+  getPendingPreferences,
+  approvePreference,
+  rejectPreference,
+  approveAllPreferences,
+  runSequenceAllocation,
+  getStudentSeatInfo
 };

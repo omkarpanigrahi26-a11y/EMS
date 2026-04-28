@@ -34,6 +34,11 @@ module.exports = (sequelize, DataTypes) => {
     semester: {
       type: DataTypes.INTEGER,
       validate: { min: 1, max: 8 }
+    },
+    // Position in the uploaded CSV — students are seated in this strict order
+    csv_sequence: {
+      type: DataTypes.INTEGER,
+      allowNull: true
     }
   }, {
     tableName: 'students',

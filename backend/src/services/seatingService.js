@@ -76,24 +76,53 @@ const generateSeating = async (examId) => {
 };
 
 /**
- * Fetch existing seating plan for an exam (room-wise grouped).
+ * Fetch detailed seating plan for an exam (classroom-wise grouped).
  */
-const getSeatingPlan = async (examId) => {
+const getDetailedSeatingPlan = async (examId) => {
+  const exam = await db.Exam.findByPk(examId, {
+    include: [{ model: db.Subject, as: 'subject' }]
+  });
+  if (!exam) throw new Error('Exam not found');
+
   const plans = await db.SeatingPlan.findAll({
     where: { exam_id: examId },
     include: [
-      { model: db.Classroom, as: 'classroom', attributes: ['raw_code'] },
-      { model: db.Student, as: 'student', attributes: ['roll_number', 'name'] }
+      { model: db.Classroom, as: 'classroom' },
+      { model: db.Student, as: 'student' }
     ],
-    order: [['seat_number', 'ASC']]
+    order: [
+      [{ model: db.Classroom, as: 'classroom' }, 'raw_code', 'ASC'],
+      ['seat_number', 'ASC']
+    ]
   });
   
-  // Transform to match previous structure
-  return plans.map(p => ({
-    seat_number: p.seat_number,
-    classrooms: p.classroom,
-    students: p.student
-  }));
+  // Group by classroom
+  const grouped = {};
+  plans.forEach(p => {
+    const r = p.classroom.raw_code;
+    if (!grouped[r]) {
+      grouped[r] = {
+        room: r,
+        block: p.classroom.block_name,
+        students: []
+      };
+    }
+    grouped[r].students.push({
+      seat: p.seat_number,
+      roll: p.student.roll_number,
+      name: p.student.name
+    });
+  });
+
+  return {
+    exam: {
+      subject: exam.subject.name,
+      code: exam.subject.code,
+      date: exam.date,
+      time: exam.start_time
+    },
+    rooms: Object.values(grouped)
+  };
 };
 
-module.exports = { generateSeating, getSeatingPlan };
+module.exports = { generateSeating, getDetailedSeatingPlan };

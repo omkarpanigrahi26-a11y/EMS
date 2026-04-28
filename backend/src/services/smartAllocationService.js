@@ -102,7 +102,8 @@ const runSmartAllocationForExam = async (examId, coordinatorId, dryRun = false) 
     }
 
     if (roomStudents.length > 0) {
-      const facultyNeeded = Math.max(1, Math.ceil(roomStudents.length / 35));
+      // Rule: 1 invigilator for ≤35 students, 2 invigilators for >35, never more than 2.
+      const facultyNeeded = roomStudents.length > 35 ? 2 : 1;
       roomSummaries.push({
         room_id:      room.id,
         room_number:  room.raw_code,

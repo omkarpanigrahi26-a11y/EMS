@@ -3,17 +3,40 @@ import api from '../../services/api';
 import { toast } from 'react-toastify';
 import PhaseIndicator from '../../components/coordinator/PhaseIndicator';
 import CSVDropzone from '../../components/coordinator/CSVDropzone';
+import { Trash2 } from 'lucide-react';
 
 const DataIngestion = () => {
   const [activeTab, setActiveTab] = useState('students');
   const [mode, setMode] = useState('bulk'); // 'bulk' or 'manual'
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
+  
+  // Data State
+  const [tableData, setTableData] = useState([]);
+  const [dataLoading, setDataLoading] = useState(false);
 
   // Manual Form States
-  const [studentForm, setStudentForm] = useState({ name: '', roll_number: '', email: '', department: '', year: '', semester: '', subject_code: '' });
+  const [studentForm, setStudentForm] = useState({ name: '', roll_number: '', email: '', department: '', year: '', semester: '', subject_code: '',elective: '', });
   const [facultyForm, setFacultyForm] = useState({ name: '', email: '', department: '', designation: 'assistant' });
   const [examForm, setExamForm] = useState({ subject_code: '', subject_name: '', date: '', start_time: '', end_time: '', department: '', year: '', semester: '' });
+
+  const fetchData = async () => {
+    setDataLoading(true);
+    try {
+      const res = await api.get(`/coordinator/${activeTab}`);
+      if (res.success) {
+        setTableData(res[activeTab] || []);
+      }
+    } catch (err) {
+      console.error('Failed to fetch data', err);
+    } finally {
+      setDataLoading(false);
+    }
+  };
+
+  React.useEffect(() => {
+    fetchData();
+  }, [activeTab]);
 
   const handleUpload = async (file) => {
     setLoading(true);
@@ -28,6 +51,7 @@ const DataIngestion = () => {
       if (res.success) {
         toast.success(`Successfully inserted ${res.inserted} records!`);
         setResult(res);
+        fetchData();
       } else {
         toast.error('Failed to parse file or no valid records found.');
         setResult(res);
@@ -57,9 +81,30 @@ const DataIngestion = () => {
         if (activeTab === 'students') setStudentForm({ name: '', roll_number: '', email: '', department: '', year: '', semester: '', subject_code: '' });
         if (activeTab === 'faculty') setFacultyForm({ name: '', email: '', department: '', designation: 'assistant' });
         if (activeTab === 'exams') setExamForm({ subject_code: '', subject_name: '', date: '', start_time: '', end_time: '', department: '', year: '', semester: '' });
+        fetchData();
       }
     } catch (err) {
       toast.error(err.message || 'Failed to add manual entry. Check console or verify fields.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleResetData = async () => {
+    if (!window.confirm('WARNING: This will permanently delete ALL imported students, faculty, exams, and rooms from the database. Are you absolutely sure?')) {
+      return;
+    }
+    
+    setLoading(true);
+    try {
+      const res = await api.post('/coordinator/ingest/reset');
+      if (res.success) {
+        toast.success(res.message || 'Database reset successfully');
+        setResult(null);
+        fetchData();
+      }
+    } catch (err) {
+      toast.error('Failed to reset database');
     } finally {
       setLoading(false);
     }
@@ -78,9 +123,18 @@ const DataIngestion = () => {
 
   return (
     <div className="bg-slate-50 min-h-[calc(100vh-64px)] p-6 max-w-7xl mx-auto space-y-8">
-      <div className="mb-4">
-        <h1 className="text-2xl font-bold text-slate-800 mb-4">Data Ingestion (Phase 1)</h1>
-        <PhaseIndicator currentPhase={1} />
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-4 gap-4">
+        <div>
+          <h1 className="text-2xl font-bold text-slate-800 mb-4">Data Ingestion (Phase 1)</h1>
+          <PhaseIndicator currentPhase={1} />
+        </div>
+        <button
+          onClick={handleResetData}
+          disabled={loading}
+          className="flex items-center gap-2 px-4 py-2 bg-red-50 text-red-600 border border-red-200 hover:bg-red-100 rounded-lg text-sm font-bold transition-all disabled:opacity-50"
+        >
+          <Trash2 size={16} /> Reset Database
+        </button>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
@@ -119,8 +173,92 @@ const DataIngestion = () => {
         </div>
 
         {/* Right Content */}
-        <div className="lg:col-span-3">
-          <div className="bg-white rounded-xl shadow-sm border border-slate-200 min-h-[500px]">
+        <div className="lg:col-span-3 space-y-6">
+          
+          {/* Current Data Table */}
+          <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 overflow-hidden">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-lg font-bold text-slate-800 capitalize">Current {activeTab} Records ({tableData.length})</h3>
+              <button 
+                onClick={fetchData}
+                className="text-xs font-bold text-emerald-600 hover:text-emerald-700 flex items-center gap-1"
+              >
+                <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                Refresh Data
+              </button>
+            </div>
+            
+            <div className="overflow-x-auto max-h-[300px] custom-scrollbar">
+              {dataLoading ? (
+                <div className="text-slate-500 text-sm py-4">Loading data...</div>
+              ) : tableData.length === 0 ? (
+                <div className="text-slate-500 text-sm py-4">No records found. Upload a CSV below or add manually.</div>
+              ) : (
+                <table className="w-full text-left border-collapse min-w-[600px]">
+                  <thead className="bg-slate-50 border-b border-slate-200 sticky top-0">
+                    <tr>
+                      {activeTab === 'students' && (
+                        <>
+                          <th className="px-4 py-3 text-xs font-bold text-slate-500 uppercase">Roll No</th>
+                          <th className="px-4 py-3 text-xs font-bold text-slate-500 uppercase">Name</th>
+                          <th className="px-4 py-3 text-xs font-bold text-slate-500 uppercase">Department</th>
+                          <th className="px-4 py-3 text-xs font-bold text-slate-500 uppercase">Subject</th>
+                        </>
+                      )}
+                      {activeTab === 'faculty' && (
+                        <>
+                          <th className="px-4 py-3 text-xs font-bold text-slate-500 uppercase">Name</th>
+                          <th className="px-4 py-3 text-xs font-bold text-slate-500 uppercase">Email</th>
+                          <th className="px-4 py-3 text-xs font-bold text-slate-500 uppercase">Department</th>
+                          <th className="px-4 py-3 text-xs font-bold text-slate-500 uppercase">Designation</th>
+                        </>
+                      )}
+                      {activeTab === 'exams' && (
+                        <>
+                          <th className="px-4 py-3 text-xs font-bold text-slate-500 uppercase">Subject</th>
+                          <th className="px-4 py-3 text-xs font-bold text-slate-500 uppercase">Date</th>
+                          <th className="px-4 py-3 text-xs font-bold text-slate-500 uppercase">Time</th>
+                          <th className="px-4 py-3 text-xs font-bold text-slate-500 uppercase">Students</th>
+                        </>
+                      )}
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {tableData.map((row, idx) => (
+                      <tr key={row.id || idx} className="hover:bg-slate-50 transition-colors">
+                        {activeTab === 'students' && (
+                          <>
+                            <td className="px-4 py-3 text-sm text-slate-800 font-medium">{row.roll_number}</td>
+                            <td className="px-4 py-3 text-sm text-slate-600">{row.name}</td>
+                            <td className="px-4 py-3 text-sm text-slate-600">{row.department}</td>
+                            <td className="px-4 py-3 text-sm text-slate-600">{row.subject_code}</td>
+                          </>
+                        )}
+                        {activeTab === 'faculty' && (
+                          <>
+                            <td className="px-4 py-3 text-sm text-slate-800 font-medium">{row.name}</td>
+                            <td className="px-4 py-3 text-sm text-slate-600">{row.email}</td>
+                            <td className="px-4 py-3 text-sm text-slate-600">{row.department}</td>
+                            <td className="px-4 py-3 text-sm text-slate-600 capitalize">{row.designation}</td>
+                          </>
+                        )}
+                        {activeTab === 'exams' && (
+                          <>
+                            <td className="px-4 py-3 text-sm text-slate-800 font-medium">{row.subject?.code} - {row.subject?.name}</td>
+                            <td className="px-4 py-3 text-sm text-slate-600">{row.date}</td>
+                            <td className="px-4 py-3 text-sm text-slate-600">{row.start_time} to {row.end_time}</td>
+                            <td className="px-4 py-3 text-sm text-slate-600">{row.student_count || 0}</td>
+                          </>
+                        )}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
+            </div>
+          </div>
+
+          <div className="bg-white rounded-xl shadow-sm border border-slate-200 min-h-[400px]">
              
              {mode === 'bulk' ? (
                <div className="animate-fade-in space-y-6 p-6">
@@ -132,7 +270,7 @@ const DataIngestion = () => {
                     <div className="mt-3 p-3 bg-slate-50 border border-slate-200 rounded-lg">
                       <p className="text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">Required CSV Columns:</p>
                       <div className="flex flex-wrap gap-1.5">
-                        {activeTab === 'students' && ['roll_number', 'name', 'email', 'subject_code', 'department', 'year', 'semester'].map(col => (
+                        {activeTab === 'students' && ['roll_number', 'name', 'email', 'subject_code', 'department', 'year', 'semester','elective'].map(col => (
                           <code key={col} className="bg-white px-2 py-0.5 rounded text-emerald-600 border border-slate-200 text-xs">{col}</code>
                         ))}
                         {activeTab === 'faculty' && ['name', 'email', 'department', 'designation'].map(col => (
@@ -221,6 +359,10 @@ const DataIngestion = () => {
                           <label className="text-sm text-slate-600 font-medium mb-1 block">Semester</label>
                           <input type="number" required min="1" max="10" className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none transition-colors bg-white text-slate-800" value={studentForm.semester} onChange={e => setStudentForm({...studentForm, semester: e.target.value})} />
                         </div>
+                        <div>
+                          <label className="text-sm text-slate-600 font-medium mb-1 block">Elective</label>
+                          <input type="number" required min="1" max="10" className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none transition-colors bg-white text-slate-800" value={studentForm.elective} onChange={e => setStudentForm({...studentForm, elective: e.target.value})} />
+                        </div>
                         <div className="col-span-2">
                           <label className="text-sm text-slate-600 font-medium mb-1 block">Registered Subject Code</label>
                           <input type="text" required className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none transition-colors bg-white text-slate-800" value={studentForm.subject_code} placeholder="Must perfectly match target subject" onChange={e => setStudentForm({...studentForm, subject_code: e.target.value.toUpperCase()})} />
@@ -300,8 +442,8 @@ const DataIngestion = () => {
                  </form>
                </div>
              )}
-
           </div>
+
         </div>
       </div>
     </div>

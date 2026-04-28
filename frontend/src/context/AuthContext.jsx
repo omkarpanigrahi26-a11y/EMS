@@ -29,6 +29,8 @@ export const AuthProvider = ({ children }) => {
       localStorage.setItem('ems_token', res.token);
       setUser(res.user);
       return res.user;
+    } else {
+      throw new Error(res.message || 'Login failed');
     }
   }, []);
 

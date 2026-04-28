@@ -22,12 +22,14 @@ const ROUTES = {
   ADMIN_LOGS:        '/admin/logs',
 
   // ── Coordinator ──────────────────────────────────
-  COORD_DASHBOARD:   '/coordinator/dashboard',
-  COORD_INGESTION:   '/coordinator/ingestion',
-  COORD_ROOMS:       '/coordinator/rooms',
-  COORD_PREFERENCES: '/coordinator/preferences',
-  COORD_ALLOCATION:  '/coordinator/allocation',
-  COORD_EXCEPTIONS:  '/coordinator/exceptions',
+  COORD_DASHBOARD:    '/coordinator/dashboard',
+  COORD_INGESTION:    '/coordinator/ingestion',
+  COORD_ROOMS:        '/coordinator/rooms',
+  COORD_PREFERENCES:  '/coordinator/preferences',
+  COORD_PREF_BOARD:   '/coordinator/preference-board',
+  COORD_ALLOCATION:   '/coordinator/allocation',
+  COORD_EXCEPTIONS:   '/coordinator/exceptions',
+  COORD_SEATING:      '/coordinator/seating',
 
   // ── Faculty ────────────────────────────────────
   FACULTY_DASHBOARD: '/faculty/dashboard',

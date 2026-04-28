@@ -43,6 +43,37 @@ const PreferenceReviewBoard = () => {
     }
   };
 
+  const handleAction = async (prefId, action) => {
+    try {
+      const res = await api.post(`/coordinator/preferences/${prefId}/${action}`);
+      if (res.success) {
+        toast.success(`Preference ${action === 'approve' ? 'approved ✓' : 'rejected'}`);
+        setData(prev => ({
+          ...prev,
+          submitted: prev.submitted.map(p => p.id === prefId ? { ...p, status: action === 'approve' ? 'Approved' : 'Rejected' } : p)
+        }));
+      }
+    } catch (err) {
+      toast.error(`Failed to ${action} preference`);
+    }
+  };
+
+  const handleApproveAll = async () => {
+    if (!window.confirm('Are you sure you want to approve all pending preferences?')) return;
+    try {
+      const res = await api.post('/coordinator/preferences/approve-all');
+      if (res.success) {
+        toast.success(res.message);
+        setData(prev => ({
+          ...prev,
+          submitted: prev.submitted.map(p => p.status === 'Pending' ? { ...p, status: 'Approved' } : p)
+        }));
+      }
+    } catch (err) {
+      toast.error('Failed to approve all preferences');
+    }
+  };
+
   // Pagination logic
   const totalPages = Math.ceil(data.submitted.length / itemsPerPage) || 1;
   const paginatedSubmitted = data.submitted.slice(
@@ -82,10 +113,21 @@ const PreferenceReviewBoard = () => {
         {/* Left Column: Submitted Preferences Table */}
         <div className="w-full lg:w-2/3 bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden flex flex-col">
           <div className="p-5 border-b border-gray-100 flex justify-between items-center">
-            <h3 className="text-lg font-bold text-slate-800">Submitted Preferences</h3>
-            <span className="text-sm text-slate-500 bg-slate-100 px-3 py-1 rounded-full font-medium">
-              Total Entries: {data.submitted.length}
-            </span>
+            <div className="flex items-center gap-4">
+              <h3 className="text-lg font-bold text-slate-800">Submitted Preferences</h3>
+              <span className="text-sm text-slate-500 bg-slate-100 px-3 py-1 rounded-full font-medium">
+                Total Entries: {data.submitted.length}
+              </span>
+            </div>
+            {data.submitted.some(p => p.status === 'Pending') && (
+              <button
+                onClick={handleApproveAll}
+                className="flex items-center gap-2 px-4 py-1.5 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 shadow-md shadow-emerald-600/20 text-xs font-bold transition-all"
+              >
+                <CheckCircle2 size={14} />
+                Approve All Pending
+              </button>
+            )}
           </div>
           
           <div className="overflow-x-auto flex-1">
@@ -119,10 +161,30 @@ const PreferenceReviewBoard = () => {
                       </span>
                     </td>
                     <td className="p-4">
-                      <span className="inline-flex items-center gap-1 text-xs font-medium bg-green-100 text-green-700 px-2 py-1 rounded-full">
-                        <CheckCircle2 size={12} />
-                        Submitted
-                      </span>
+                      {pref.status === 'Pending' ? (
+                        <div className="flex gap-2">
+                          <button
+                            onClick={() => handleAction(pref.id, 'approve')}
+                            className="flex items-center gap-1 text-xs font-bold bg-amber-500 text-white px-3 py-1 rounded-lg hover:bg-amber-600 transition-colors shadow-sm"
+                          >
+                            <CheckCircle2 size={12} />
+                            Approve
+                          </button>
+                          <button
+                            onClick={() => handleAction(pref.id, 'reject')}
+                            className="text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-lg hover:bg-slate-200 transition-colors"
+                          >
+                            Reject
+                          </button>
+                        </div>
+                      ) : (
+                        <span className={`inline-flex items-center gap-1 text-xs font-black uppercase tracking-wider px-2 py-1 rounded-lg border ${
+                          pref.status === 'Approved' ? 'bg-emerald-50 text-emerald-700 border-emerald-100' : 'bg-red-50 text-red-700 border-red-100'
+                        }`}>
+                          {pref.status === 'Approved' ? <CheckCircle2 size={12} /> : <AlertCircle size={12} />}
+                          {pref.status}
+                        </span>
+                      )}
                     </td>
                   </tr>
                 )) : (

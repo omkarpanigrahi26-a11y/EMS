@@ -14,7 +14,7 @@ const startServer = async () => {
     await ensureDatabaseExists();
 
     // 2. Synchronize models (Create/Alter Tables)
-    await db.sequelize.sync({ alter: true });
+    await db.sequelize.sync();
     logger.info('Database synchronized successfully.');
 
     // 3. Start listening

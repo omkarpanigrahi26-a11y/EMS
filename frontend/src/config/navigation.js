@@ -22,12 +22,12 @@ export const adminNavigation = [
 
 // ── Coordinator Links ────────────────────────────
 export const coordinatorNavigation = [
-  { name: 'Dashboard',    path: ROUTES.COORD_DASHBOARD,   icon: LayoutDashboard, section: 'Overview' },
-  { name: 'Data Ingest',  path: ROUTES.COORD_INGESTION,   icon: Users,           section: 'Phase 1' },
-  { name: 'Rooms',        path: ROUTES.COORD_ROOMS,       icon: Map,             section: 'Phase 1' },
-  { name: 'Preferences',  path: ROUTES.COORD_PREFERENCES, icon: CheckSquare,     section: 'Phase 2' },
-  { name: 'Allocation',   path: ROUTES.COORD_ALLOCATION,  icon: Briefcase,       section: 'Phase 3' },
-  { name: 'Exceptions',   path: ROUTES.COORD_EXCEPTIONS,  icon: Bell,            section: 'Phase 4' },
+  { name: 'Dashboard',      path: ROUTES.COORD_DASHBOARD,   icon: LayoutDashboard, section: 'Overview' },
+  { name: 'Data Ingest',    path: ROUTES.COORD_INGESTION,   icon: Users,           section: 'Phase 1' },
+  { name: 'Rooms',          path: ROUTES.COORD_ROOMS,       icon: Map,             section: 'Phase 1' },
+  { name: 'Preferences',    path: ROUTES.COORD_PREFERENCES, icon: CheckSquare,     section: 'Phase 2' },
+  { name: 'Allocation',     path: ROUTES.COORD_ALLOCATION,  icon: Briefcase,       section: 'Phase 3' },
+  { name: 'Seating',        path: ROUTES.COORD_SEATING,     icon: PieChart,        section: 'Phase 3' },
 ];
 
 // ── Faculty Links ────────────────────────────────

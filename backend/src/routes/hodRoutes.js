@@ -19,5 +19,7 @@ router.post('/review-exceptions',  authenticate, hodOnly, hodCtrl.batchReviewExc
 router.post('/force-override',     authenticate, hodOnly, hodCtrl.forceOverride);
 router.get('/faculty-list',        authenticate, hodOnly, hodCtrl.getFacultyList);
 router.get('/master-roster',       authenticate, hodOnly, hodCtrl.getMasterRoster);
+router.get('/faculty-exceptions',     authenticate, hodOnly, hodCtrl.getFacultyExceptions);
+router.post('/faculty-exception-action', authenticate, hodOnly, hodCtrl.handleFacultyExceptionAction);
 
 module.exports = router;

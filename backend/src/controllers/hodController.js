@@ -629,6 +629,75 @@ const requestRevision = async (req, res, next) => {
   }
 };
 
+/**
+ * MODULE 8: Faculty Exception Oversight
+ */
+const getFacultyExceptions = async (req, res, next) => {
+  try {
+    const exceptions = await db.FacultyException.findAll({
+      include: [
+        { model: db.User, as: 'faculty', attributes: ['name', 'email', 'designation'] },
+        { 
+          model: db.Exam, as: 'exam',
+          include: [{ model: db.Subject, as: 'subject' }]
+        },
+        { model: db.DutyAllocation, as: 'duty' }
+      ],
+      order: [['createdAt', 'DESC']]
+    });
+
+    res.json({ success: true, exceptions });
+  } catch (err) {
+    next(err);
+  }
+};
+
+const handleFacultyExceptionAction = async (req, res, next) => {
+  const t = await db.sequelize.transaction();
+  try {
+    const { exceptionId, action, remarks } = req.body;
+
+    if (!['Approved', 'Rejected'].includes(action)) {
+      await t.rollback();
+      return res.status(400).json({ success: false, message: 'Invalid action' });
+    }
+
+    const exception = await db.FacultyException.findByPk(exceptionId, { transaction: t });
+    if (!exception) {
+      await t.rollback();
+      return res.status(404).json({ success: false, message: 'Exception record not found' });
+    }
+
+    exception.status = action;
+    exception.hod_remarks = remarks;
+    exception.reviewed_by = req.user.id;
+    await exception.save({ transaction: t });
+
+    // If approved, mark the duty as 'absent' so the coordinator knows it needs replacement
+    if (action === 'Approved') {
+      const duty = await db.DutyAllocation.findByPk(exception.duty_id, { transaction: t });
+      if (duty) {
+        duty.status = 'absent';
+        await duty.save({ transaction: t });
+      }
+    }
+
+    await db.ActivityLog.create({
+      user_id: req.user.id,
+      action: `HOD_FACULTY_EXCEPTION_${action.toUpperCase()}`,
+      entity: 'faculty_exceptions',
+      entity_id: exceptionId,
+      metadata: { action, remarks }
+    }, { transaction: t });
+
+    await t.commit();
+    res.json({ success: true, message: `Faculty exception ${action.toLowerCase()} successfully.` });
+  } catch (err) {
+    await t.rollback();
+    next(err);
+  }
+};
+
 module.exports = {
   getStats,
   getReviewData,
@@ -641,5 +710,7 @@ module.exports = {
   getMasterRoster,
   getSystemReview,
   approveMasterSchedule,
-  requestRevision
+  requestRevision,
+  getFacultyExceptions,
+  handleFacultyExceptionAction
 };

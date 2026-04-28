@@ -3,40 +3,78 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer utilities {
+  .shadow-soft-warm {
+    box-shadow: 0 10px 15px -3px rgba(120, 113, 108, 0.1), 0 4px 6px -4px rgba(120, 113, 108, 0.05);
+  }
+  .shadow-card {
+    box-shadow: 0 4px 6px -1px rgba(120, 113, 108, 0.1), 0 2px 4px -2px rgba(120, 113, 108, 0.05);
+  }
+}
+
 @layer base {
   * { @apply box-border; }
-  body { @apply bg-slate-50 text-slate-800 font-sans antialiased; }
-  h1 { @apply text-2xl font-bold text-slate-800; }
-  h2 { @apply text-xl font-semibold text-slate-700; }
-  h3 { @apply text-lg font-semibold text-slate-700; }
+  body { @apply bg-stone-50 text-stone-800 font-sans antialiased selection:bg-orange-100 selection:text-orange-900; }
+  h1 { @apply text-2xl font-bold text-stone-800 tracking-tight; }
+  h2 { @apply text-xl font-semibold text-stone-800 tracking-tight; }
+  h3 { @apply text-lg font-semibold text-stone-800; }
 }
 
 @layer components {
-  /* ── Light Theme Base ─────────────────────────────────────── */
-  .card { @apply bg-white rounded-xl shadow-card border border-slate-100 p-5; }
-  .stat-card { @apply card flex flex-col gap-1 hover:shadow-md transition-shadow; }
-  .btn {
-    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg font-medium text-sm transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed;
+  /* ── Organic Academic Surfaces ─────────────────────────────────────── */
+  .card { 
+    @apply bg-white rounded-2xl shadow-card border border-stone-200/60 p-6 transition-all duration-300; 
   }
-  .btn-primary { @apply btn bg-primary text-white hover:bg-primary-dark active:scale-95; }
-  .btn-secondary { @apply btn bg-white border border-slate-200 text-slate-700 hover:bg-slate-50; }
-  .btn-danger { @apply btn bg-red-600 text-white hover:bg-red-700; }
-  .btn-success { @apply btn bg-emerald-600 text-white hover:bg-emerald-700; }
-  .input { @apply w-full border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors bg-white placeholder:text-slate-400; }
-  .select { @apply input appearance-none cursor-pointer; }
-  .badge { @apply inline-block px-2 py-0.5 rounded-full text-xs font-medium; }
-  .badge-blue { @apply badge bg-blue-100 text-blue-700; }
-  .badge-green { @apply badge bg-emerald-100 text-emerald-700; }
-  .badge-red { @apply badge bg-red-100 text-red-700; }
-  .badge-yellow { @apply badge bg-amber-100 text-amber-700; }
-  .badge-gray { @apply badge bg-slate-100 text-slate-600; }
-  .table-wrapper { @apply w-full overflow-x-auto rounded-xl border border-slate-100; }
-  .data-table { @apply w-full text-sm text-left; }
-  .data-table thead tr { @apply bg-slate-50 border-b border-slate-100; }
-  .data-table th { @apply px-4 py-3 font-semibold text-slate-600 whitespace-nowrap; }
-  .data-table td { @apply px-4 py-3.5 border-b border-slate-50 text-slate-700; }
-  .data-table tbody tr { @apply hover:bg-emerald-50/40 transition-colors; }
-  .page-header { @apply flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6; }
+  .stat-card { 
+    @apply card flex flex-col gap-1; 
+    &:hover {
+      @apply shadow-soft-warm border-orange-200/50;
+    }
+  }
+  
+  .btn {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.98];
+  }
+  .btn-primary { 
+    @apply btn bg-primary text-white shadow-lg shadow-orange-700/10; 
+    &:hover { @apply bg-primary-dark shadow-orange-700/20; }
+  }
+  .btn-secondary { 
+    @apply btn bg-white border border-stone-200 text-stone-700; 
+    &:hover { @apply bg-stone-50 border-stone-300; }
+  }
+  .btn-danger { 
+    @apply btn bg-rose-600 text-white; 
+    &:hover { @apply bg-rose-700; }
+  }
+  .btn-success { 
+    @apply btn bg-amber-600 text-white; 
+    &:hover { @apply bg-amber-700; }
+  }
+
+  .input { 
+    @apply w-full border border-stone-200 rounded-xl px-4 py-2.5 text-sm text-stone-800 focus:outline-none focus:ring-4 focus:ring-orange-500/10 focus:border-orange-500 transition-all bg-white placeholder:text-stone-400 shadow-sm; 
+  }
+  .select { @apply input appearance-none cursor-pointer bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22%2378716c%22%3E%3Cpath%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20d%3D%22m19%209-7%207-7-7%22/%3E%3C/svg%3E')] bg-[length:1.25rem_1.25rem] bg-[right_0.75rem_center] bg-no-repeat; }
+
+  .badge { @apply inline-block px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-widest; }
+  .badge-blue { @apply badge bg-orange-50 text-orange-700 border border-orange-100; }
+  .badge-green { @apply badge bg-amber-50 text-amber-700 border border-amber-100; }
+  .badge-red { @apply badge bg-rose-50 text-rose-700 border border-rose-100; }
+  .badge-yellow { @apply badge bg-amber-50 text-amber-700 border border-amber-100; }
+  .badge-gray { @apply badge bg-stone-100 text-stone-600 border border-stone-200; }
+
+  .table-wrapper { @apply w-full overflow-x-auto rounded-2xl border border-stone-200/60 shadow-sm bg-white; }
+  .data-table { @apply w-full text-sm text-left border-collapse; }
+  .data-table thead tr { @apply bg-stone-50/80 border-b border-stone-200; }
+  .data-table th { @apply px-6 py-4 font-black text-stone-400 text-[11px] uppercase tracking-widest whitespace-nowrap; }
+  .data-table td { @apply px-6 py-4 border-b border-stone-100 text-stone-700 font-medium; }
+  .data-table tbody tr { 
+    @apply transition-colors; 
+    &:hover { @apply bg-orange-50/30; }
+  }
+  
+  .page-header { @apply flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8; }
 }
 
 /* Toast overrides */

@@ -64,7 +64,8 @@ const parseStudentsCSV = async (buffer) => {
       subject_code: row.subject_code.trim(),
       department:   row.department?.trim() || null,
       year:         year,
-      semester:     parseInt(row.semester) || null
+      semester:     parseInt(row.semester) || null,
+      csv_sequence: i + 1  // 1-based position in CSV — used for strict seating order
     });
   });
 
@@ -192,13 +193,14 @@ const parseRoomsCSV = async (buffer) => {
 
     seen.add(rawCode);
     valid.push({
-      raw_code: rawCode,
+      raw_code:    rawCode,
       block,
-      block_name: blockName,
+      block_name:  blockName,
       floor,
       room_number: roomNumber,
-      capacity: cap,
-      is_available: true
+      capacity:    cap,
+      is_available: true,
+      csv_sequence: i + 1  // 1-based position — allocation must follow this order
     });
   });
 

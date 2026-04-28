@@ -20,6 +20,7 @@ db.SystemConfig   = require('./SystemConfig')(sequelize, Sequelize);
 db.MakeupExam     = require('./MakeupExam')(sequelize, Sequelize);
 db.AbsentRecord   = require('./AbsentRecord')(sequelize, Sequelize);
 db.SystemLog      = require('./SystemLog')(sequelize, Sequelize);
+db.FacultyException = require('./FacultyException')(sequelize, Sequelize);
 
 // ── Associations ───────────────────────────────────────────────
 
@@ -67,6 +68,13 @@ db.AbsentRecord.belongsTo(db.Student,    { foreignKey: 'student_id',    as: 'stu
 db.AbsentRecord.belongsTo(db.MakeupExam, { foreignKey: 'makeup_exam_id',as: 'makeupExam' });
 db.Exam.hasMany(db.AbsentRecord,         { foreignKey: 'exam_id',       as: 'absentRecords' });
 db.Student.hasMany(db.AbsentRecord,      { foreignKey: 'student_id',    as: 'absences' });
+
+// FacultyException
+db.FacultyException.belongsTo(db.User,           { foreignKey: 'faculty_id', as: 'faculty' });
+db.FacultyException.belongsTo(db.DutyAllocation, { foreignKey: 'duty_id',    as: 'duty' });
+db.FacultyException.belongsTo(db.Exam,           { foreignKey: 'exam_id',    as: 'exam' });
+db.User.hasMany(db.FacultyException,             { foreignKey: 'faculty_id', as: 'exceptions' });
+db.DutyAllocation.hasOne(db.FacultyException,    { foreignKey: 'duty_id',    as: 'exception' });
 
 // Faculty ↔ Subject (Many-to-Many)
 db.User.belongsToMany(db.Subject, { through: 'faculty_subjects', foreignKey: 'faculty_id', otherKey: 'subject_id' });

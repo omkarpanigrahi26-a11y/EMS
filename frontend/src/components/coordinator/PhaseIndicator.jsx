@@ -4,8 +4,7 @@ import { ArrowRight } from 'lucide-react';
 const phases = [
   { id: 1, label: 'Data Ingestion' },
   { id: 2, label: 'Preferences' },
-  { id: 3, label: 'Allocation' },
-  { id: 4, label: 'Exceptions' }
+  { id: 3, label: 'Allocation' }
 ];
 
 const PhaseIndicator = ({ currentPhase }) => {

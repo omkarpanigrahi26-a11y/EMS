@@ -61,8 +61,8 @@ const ExceptionHandler = () => {
   return (
     <div className="bg-slate-50 min-h-full p-6 relative">
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-slate-800 mb-4">Exception Handling (Phase 4)</h1>
-        <PhaseIndicator currentPhase={4} />
+        <h1 className="text-2xl font-bold text-slate-800 mb-4">Exception Handling</h1>
+        <PhaseIndicator currentPhase={3} />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
