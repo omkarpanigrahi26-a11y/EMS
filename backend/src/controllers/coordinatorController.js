@@ -339,12 +339,32 @@ const runSmartAllocation = async (req, res, next) => {
 const publishAllocation = async (req, res, next) => {
   try {
     const { examId } = req.params;
+    
+    // 1. Update Exam State
     await db.Exam.update({ allocation_published: true }, { where: { id: examId } });
+    
+    // 2. Fetch all allocations and faculty to send emails
+    const exam = await db.Exam.findByPk(examId, { include: [{ model: db.Subject, as: 'subject' }] });
+    const allocations = await db.DutyAllocation.findAll({
+      where: { exam_id: examId },
+      include: [{ model: db.User, as: 'faculty' }]
+    });
+
+    // 3. Send Emails (Async)
+    allocations.forEach(alloc => {
+      if (alloc.faculty && alloc.faculty.email) {
+        emailService.sendDutyAssignedEmail(alloc.faculty, exam).catch(err => {
+          logger.error(`Failed to send publish notification to ${alloc.faculty.email}:`, err);
+        });
+      }
+    });
+
     await db.ActivityLog.create({
       user_id: req.user.id, action: 'PUBLISH_ALLOCATION', entity: 'exams',
-      metadata: { examId }
+      metadata: { examId, notificationCount: allocations.length }
     });
-    res.json({ success: true, message: 'Allocation published successfully' });
+
+    res.json({ success: true, message: `Allocation published and ${allocations.length} faculty notified.` });
   } catch (err) { next(err); }
 };
 
@@ -767,7 +787,6 @@ module.exports = {
   listMakeupExams,
   getAbsentStudents,
   getFacultyPreferences,
-  sendPreferenceReminder,
   runMultiPassAllocation,
   getPendingPreferences,
   approvePreference,

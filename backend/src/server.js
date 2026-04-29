@@ -3,7 +3,7 @@ const db   = require('./models');
 const ensureDatabaseExists = require('./config/initDb');
 const logger = require('./utils/logger');
 
-const PORT = 5000;
+const PORT = process.env.PORT || 3000;
 
 /**
  * Main application startup

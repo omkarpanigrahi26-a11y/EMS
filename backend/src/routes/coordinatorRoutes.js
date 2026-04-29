@@ -45,7 +45,6 @@ router.post('/exams',    authenticate, coord, ctrl.addExam);
 router.get( '/preference-window',          authenticate, ctrl.getPreferenceWindow);
 router.post('/preference-window/toggle',   authenticate, coord, ctrl.togglePreferenceWindow);
 router.get( '/faculty-preferences',        authenticate, coord, ctrl.getFacultyPreferences);
-router.post('/faculty-preferences/remind', authenticate, coord, ctrl.sendPreferenceReminder);
 
 // Preference Approval Board (coordinator reviews faculty submissions)
 router.get( '/preferences/board',          authenticate, coord, ctrl.getPendingPreferences);

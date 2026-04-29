@@ -3716,3 +3716,33 @@
 {"level":"info","message":"GET /api/coordinator/preference-window","timestamp":"2026-04-29 08:24:09"}
 {"level":"info","message":"GET /api/coordinator/faculty-preferences","timestamp":"2026-04-29 08:24:09"}
 {"level":"info","message":"GET /api/coordinator/faculty-preferences","timestamp":"2026-04-29 08:24:09"}
+{"level":"info","message":"Database synchronized successfully.","timestamp":"2026-04-29 08:31:02"}
+{"level":"info","message":"EMS Server running on port 5000 [development]","timestamp":"2026-04-29 08:31:02"}
+{"level":"info","message":"Database synchronized successfully.","timestamp":"2026-04-29 08:31:02"}
+{"level":"info","message":"Database synchronized successfully.","timestamp":"2026-04-29 08:31:11"}
+{"level":"info","message":"EMS Server running on port 5000 [development]","timestamp":"2026-04-29 08:31:11"}
+{"level":"info","message":"Database synchronized successfully.","timestamp":"2026-04-29 08:31:11"}
+{"level":"info","message":"GET /api/coordinator/rooms","timestamp":"2026-04-29 08:31:32"}
+{"level":"info","message":"GET /api/coordinator/rooms","timestamp":"2026-04-29 08:31:32"}
+{"level":"info","message":"GET /api/coordinator/stats","timestamp":"2026-04-29 08:31:34"}
+{"level":"info","message":"GET /api/coordinator/stats","timestamp":"2026-04-29 08:31:34"}
+{"level":"info","message":"Database synchronized successfully.","timestamp":"2026-04-29 08:31:36"}
+{"level":"info","message":"EMS Server running on port 5000 [development]","timestamp":"2026-04-29 08:31:36"}
+{"level":"info","message":"Database synchronized successfully.","timestamp":"2026-04-29 08:31:36"}
+{"level":"info","message":"Database synchronized successfully.","timestamp":"2026-04-29 08:44:05"}
+{"level":"info","message":"EMS Server running on port 5000 [development]","timestamp":"2026-04-29 08:44:05"}
+{"level":"info","message":"Database synchronized successfully.","timestamp":"2026-04-29 08:45:23"}
+{"level":"info","message":"EMS Server running on port 5000 [development]","timestamp":"2026-04-29 08:45:23"}
+{"level":"info","message":"Database synchronized successfully.","timestamp":"2026-04-29 08:47:52"}
+{"level":"info","message":"EMS Server running on port 3000 [development]","timestamp":"2026-04-29 08:47:52"}
+{"level":"info","message":"POST /api/auth/login","timestamp":"2026-04-29 08:48:07"}
+{"level":"info","message":"Login attempt for: coordinator@mitadt.edu.in","timestamp":"2026-04-29 08:48:07"}
+{"level":"info","message":"User logged in: coordinator@mitadt.edu.in","timestamp":"2026-04-29 08:48:08"}
+{"level":"info","message":"GET /api/coordinator/stats","timestamp":"2026-04-29 08:48:08"}
+{"level":"info","message":"GET /api/coordinator/stats","timestamp":"2026-04-29 08:48:08"}
+{"level":"info","message":"GET /api/coordinator/students","timestamp":"2026-04-29 08:48:11"}
+{"level":"info","message":"GET /api/coordinator/students","timestamp":"2026-04-29 08:48:11"}
+{"level":"info","message":"GET /api/coordinator/allocation/summary","timestamp":"2026-04-29 08:48:16"}
+{"level":"info","message":"GET /api/coordinator/allocation/summary","timestamp":"2026-04-29 08:48:16"}
+{"level":"info","message":"Database synchronized successfully.","timestamp":"2026-04-29 08:52:27"}
+{"level":"info","message":"EMS Server running on port 3000 [development]","timestamp":"2026-04-29 08:52:27"}

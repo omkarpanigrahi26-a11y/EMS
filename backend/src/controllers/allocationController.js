@@ -354,8 +354,41 @@ const assignReplacement = async (req, res, next) => {
     // 3. Mark original duty as 'replaced' (or keep as absent but linked)
     // For simplicity, we'll just keep it as absent. The coordinator already marked it absent via HOD action.
     
+    // 4. Send Urgent Notification
+    const exam = await db.Exam.findByPk(originalDuty.exam_id, { 
+      include: [{ model: db.Subject, as: 'subject' }],
+      transaction: t 
+    });
+    
+    const emailService = require('../services/emailService');
+    const html = `
+      <div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;border:2px solid #ef4444;border-radius:8px;overflow:hidden;">
+        <div style="background:#ef4444;padding:20px;color:#fff;">
+          <h2 style="margin:0;">URGENT: Duty Reassigned</h2>
+          <p style="margin:4px 0 0;">Exam Management System — Emergency Allocation</p>
+        </div>
+        <div style="padding:24px;">
+          <p>Dear <strong>${faculty.name}</strong>,</p>
+          <p>You have been assigned an <strong>emergency replacement duty</strong> for the following exam:</p>
+          <table style="width:100%;border-collapse:collapse;margin:16px 0;">
+            <tr style="background:#fee2e2;">
+              <td style="padding:10px;font-weight:bold;border:1px solid #fecaca;">Subject</td>
+              <td style="padding:10px;border:1px solid #fecaca;">${exam.subject?.name || 'N/A'}</td>
+            </tr>
+            <tr>
+              <td style="padding:10px;font-weight:bold;border:1px solid #e5e7eb;">Date & Time</td>
+              <td style="padding:10px;border:1px solid #e5e7eb;">${new Date(exam.date).toDateString()} @ ${exam.start_time}</td>
+            </tr>
+          </table>
+          <p>Please report to the Exam Control Room immediately.</p>
+        </div>
+      </div>
+    `;
+
+    await emailService.sendCustomEmail(faculty.email, `[URGENT] Duty Reassigned: ${exam.subject?.name}`, html);
+
     await transaction.commit();
-    res.json({ success: true, message: 'Replacement assigned successfully. Buffer credit awarded.', duty: newDuty });
+    res.json({ success: true, message: 'Replacement assigned and faculty notified.', duty: newDuty });
   } catch (error) {
     await transaction.rollback();
     next(error);

@@ -4,9 +4,8 @@ import { toast } from 'react-toastify';
 import { Mail, CheckCircle2, AlertCircle, ChevronLeft, ChevronRight } from 'lucide-react';
 
 const PreferenceReviewBoard = () => {
-  const [data, setData] = useState({ submitted: [], pending: [] });
+  const [data, setData] = useState({ submitted: [] });
   const [loading, setLoading] = useState(true);
-  const [sendingReminder, setSendingReminder] = useState(null);
 
   // Pagination for submitted table
   const [currentPage, setCurrentPage] = useState(1);
@@ -28,20 +27,6 @@ const PreferenceReviewBoard = () => {
   useEffect(() => {
     fetchPreferences();
   }, []);
-
-  const handleSendReminder = async (facultyId, facultyName) => {
-    setSendingReminder(facultyId);
-    try {
-      const res = await api.post('/coordinator/faculty-preferences/remind', { facultyId });
-      if (res.success) {
-        toast.success(`Reminder sent to ${facultyName}`);
-      }
-    } catch (err) {
-      toast.error('Failed to send reminder.');
-    } finally {
-      setSendingReminder(null);
-    }
-  };
 
   const handleAction = async (prefId, action) => {
     try {
@@ -109,9 +94,9 @@ const PreferenceReviewBoard = () => {
         </div>
       </div>
 
-      <div className="flex flex-col lg:flex-row gap-6">
+      <div className="flex flex-col gap-6">
         {/* Left Column: Submitted Preferences Table */}
-        <div className="w-full lg:w-2/3 bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden flex flex-col">
+        <div className="w-full bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden flex flex-col">
           <div className="p-5 border-b border-gray-100 flex justify-between items-center">
             <div className="flex items-center gap-4">
               <h3 className="text-lg font-bold text-slate-800">Submitted Preferences</h3>
@@ -195,52 +180,6 @@ const PreferenceReviewBoard = () => {
               </div>
             </div>
           )}
-        </div>
-
-        {/* Right Column: Pending Action List */}
-        <div className="w-full lg:w-1/3 bg-white border border-gray-200 rounded-xl shadow-sm flex flex-col max-h-[600px]">
-          <div className="p-5 border-b border-gray-100">
-            <h3 className="text-lg font-bold text-slate-800 flex items-center gap-2">
-              Pending Actions
-              <span className="bg-amber-100 text-amber-700 text-xs py-0.5 px-2 rounded-full">
-                {data.pending.length} Missing
-              </span>
-            </h3>
-            <p className="text-xs text-slate-500 mt-1">Faculty who haven't submitted preferences.</p>
-          </div>
-          
-          <div className="overflow-y-auto custom-scrollbar flex-1 p-2">
-            {data.pending.length > 0 ? (
-              <ul className="space-y-1">
-                {data.pending.map((faculty) => (
-                  <li key={faculty.id} className="flex items-center justify-between p-3 hover:bg-slate-50 rounded-lg group transition-colors">
-                    <div>
-                      <p className="text-sm font-semibold text-slate-800">{faculty.name}</p>
-                      <p className="text-xs text-slate-500">{faculty.designation}</p>
-                    </div>
-                    <button
-                      onClick={() => handleSendReminder(faculty.id, faculty.name)}
-                      disabled={sendingReminder === faculty.id}
-                      className="text-blue-600 bg-blue-50 hover:bg-blue-100 p-2 rounded-md transition-colors disabled:opacity-50 flex items-center gap-2"
-                      title={`Send Reminder to ${faculty.name}`}
-                    >
-                      {sendingReminder === faculty.id ? (
-                        <div className="w-4 h-4 border-2 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
-                      ) : (
-                        <Mail size={16} />
-                      )}
-                      <span className="text-xs font-medium hidden group-hover:inline-block">Remind</span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <div className="h-full flex flex-col items-center justify-center p-8 text-center">
-                <CheckCircle2 size={48} className="text-emerald-200 mb-3" />
-                <p className="text-slate-500 text-sm">All faculty have submitted their preferences!</p>
-              </div>
-            )}
-          </div>
         </div>
       </div>
     </div>

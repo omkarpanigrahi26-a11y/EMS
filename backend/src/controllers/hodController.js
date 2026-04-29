@@ -124,9 +124,9 @@ const updateApprovalStatus = async (req, res, next) => {
       metadata: { status, notes }
     }, { transaction: t });
 
-    await t.commit(); // Transaction must commit BEFORE sending emails to ensure data integrity
+    await t.commit(); 
 
-    // LINK 1: TRIGGER NODEMAILER
+    // LINK 1: TRIGGER NODEMAILER FOR FACULTY
     if (status === 'Approved' && exam.allocations) {
       exam.allocations.forEach(alloc => {
         if (alloc.faculty && alloc.faculty.email) {
@@ -137,9 +137,26 @@ const updateApprovalStatus = async (req, res, next) => {
       });
     }
 
+    // LINK 2: NOTIFY COORDINATORS
+    try {
+      const coordinators = await db.User.findAll({ where: { role: 'coordinator', is_active: true } });
+      const coordSubject = `[HOD ${status}] Schedule Update: ${exam.subject?.name}`;
+      const coordHtml = `
+        <div style="font-family:sans-serif; border:1px solid #eee; padding:20px;">
+          <h2>HOD Action Taken</h2>
+          <p><strong>Exam:</strong> ${exam.subject?.name} (${exam.date})</p>
+          <p><strong>Status:</strong> ${status}</p>
+          <p><strong>Remarks:</strong> ${notes || 'No remarks provided'}</p>
+        </div>
+      `;
+      for (const c of coordinators) {
+        emailService.sendCustomEmail(c.email, coordSubject, coordHtml).catch(() => {});
+      }
+    } catch (err) { logger.error('Coordinator notification failed', err); }
+
     res.json({ success: true, message: `Exam schedule ${status.toLowerCase()} successfully.` });
   } catch (err) {
-    await t.rollback();
+    if (t) await t.rollback();
     next(err);
   }
 };

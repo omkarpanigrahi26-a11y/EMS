@@ -7,7 +7,7 @@ export default defineConfig({
     // Vite default port is 5173
     proxy: {
       '/api': {
-        target: 'http://localhost:5000',
+        target: 'http://localhost:3000',
         changeOrigin: true
       }
     }
