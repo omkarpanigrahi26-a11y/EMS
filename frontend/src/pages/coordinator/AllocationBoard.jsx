@@ -106,17 +106,32 @@ const ExamPipelineCard = ({ exam, onPublish, onReAllocate, onSendReminders, onFi
             <strong>{exam.allocations.length}</strong> faculty assigned
           </div>
           
-          <div className="flex-1 flex flex-wrap gap-2 min-w-[200px]">
-            {exam.allocations.map((a, i) => (
-              <span key={i} className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-bold border ${
-                a.role_type === 'Reliever' 
-                  ? 'bg-amber-50 text-amber-700 border-amber-200' 
-                  : 'bg-stone-50 text-stone-700 border-stone-200'
-              }`}>
-                {a.faculty?.name}
-                {a.role_type === 'Reliever' && <span className="opacity-50 font-medium">(R)</span>}
-              </span>
-            ))}
+          <div className="flex-1 flex flex-col gap-2 min-w-[200px]">
+            {/* Primaries */}
+            <div className="flex flex-wrap gap-2 items-center">
+              <span className="text-[10px] font-black text-stone-400 uppercase tracking-tighter mr-1">Primary:</span>
+              {exam.allocations.filter(a => a.role_type !== 'Reliever').map((a, i) => (
+                <span key={i} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold border bg-white text-stone-700 border-stone-200 shadow-sm">
+                  {a.faculty?.name}
+                </span>
+              ))}
+              {exam.allocations.filter(a => a.role_type !== 'Reliever').length === 0 && (
+                <span className="text-[10px] text-stone-300 font-bold italic">None</span>
+              )}
+            </div>
+            
+            {/* Relievers */}
+            <div className="flex flex-wrap gap-2 items-center">
+              <span className="text-[10px] font-black text-amber-500 uppercase tracking-tighter mr-1">Reliever:</span>
+              {exam.allocations.filter(a => a.role_type === 'Reliever').map((a, i) => (
+                <span key={i} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold border bg-amber-50 text-amber-700 border-amber-200 shadow-sm">
+                  {a.faculty?.name}
+                </span>
+              ))}
+              {exam.allocations.filter(a => a.role_type === 'Reliever').length === 0 && (
+                <span className="text-[10px] text-stone-300 font-bold italic">None</span>
+              )}
+            </div>
           </div>
 
           <div className="flex items-center gap-4 text-[11px] font-black uppercase tracking-widest text-stone-400">

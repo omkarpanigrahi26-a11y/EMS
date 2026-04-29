@@ -6,8 +6,9 @@ const runAuto = async (req, res, next) => {
   try {
     const { dryRun } = req.body;
     // seqAlloc is the unified engine that handles both Seating and Allocation
-    const results = await seqAlloc.runBulkSequenceAllocation(req.user.id, dryRun);
-    res.json({ success: true, results });
+    // Use 'result' (singular) as the key to match AllotmentResultsBoard.jsx expectations
+    const result = await seqAlloc.runBulkSequenceAllocation(req.user.id, dryRun);
+    res.json({ success: true, result });
   } catch (error) {
     next(error);
   }

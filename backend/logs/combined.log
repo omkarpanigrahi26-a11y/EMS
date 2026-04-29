@@ -3617,3 +3617,102 @@
 {"level":"info","message":"POST /api/notifications/preferences","timestamp":"2026-04-28 20:27:37"}
 {"level":"info","message":"GET /api/coordinator/preference-window","timestamp":"2026-04-28 20:27:37"}
 {"level":"info","message":"GET /api/notifications/preferences/my","timestamp":"2026-04-28 20:27:37"}
+{"level":"info","message":"GET /api/auth/me","timestamp":"2026-04-29 07:57:44"}
+{"level":"info","message":"GET /api/auth/me","timestamp":"2026-04-29 07:57:45"}
+{"level":"info","message":"GET /api/coordinator/preference-window","timestamp":"2026-04-29 07:57:45"}
+{"level":"info","message":"GET /api/coordinator/preference-window","timestamp":"2026-04-29 07:57:46"}
+{"level":"info","message":"GET /api/notifications/preferences/my","timestamp":"2026-04-29 07:57:46"}
+{"level":"info","message":"GET /api/notifications/preferences/my","timestamp":"2026-04-29 07:57:46"}
+{"level":"info","message":"POST /api/auth/login","timestamp":"2026-04-29 07:58:51"}
+{"level":"info","message":"Login attempt for: coordinator@mitadt.edu.in","timestamp":"2026-04-29 07:58:51"}
+{"level":"info","message":"User logged in: coordinator@mitadt.edu.in","timestamp":"2026-04-29 07:58:52"}
+{"level":"info","message":"GET /api/coordinator/stats","timestamp":"2026-04-29 07:58:52"}
+{"level":"info","message":"GET /api/coordinator/stats","timestamp":"2026-04-29 07:58:52"}
+{"level":"info","message":"GET /api/coordinator/allocation/summary","timestamp":"2026-04-29 07:58:55"}
+{"level":"info","message":"GET /api/coordinator/allocation/summary","timestamp":"2026-04-29 07:58:55"}
+{"level":"info","message":"POST /api/coordinator/allocation/run-sequence","timestamp":"2026-04-29 07:58:57"}
+{"level":"error","message":"[SlotAlloc] Slot 2024-05-20_10:00:00 failed: slotExams is not defined","timestamp":"2026-04-29 07:58:57"}
+{"level":"error","message":"[SlotAlloc] Slot 2024-05-22_14:00:00 failed: slotExams is not defined","timestamp":"2026-04-29 07:58:57"}
+{"level":"info","message":"GET /api/coordinator/allocation/summary","timestamp":"2026-04-29 07:58:57"}
+{"level":"info","message":"Database synchronized successfully.","timestamp":"2026-04-29 08:00:14"}
+{"level":"info","message":"EMS Server running on port 5000 [development]","timestamp":"2026-04-29 08:00:14"}
+{"level":"info","message":"Database synchronized successfully.","timestamp":"2026-04-29 08:00:15"}
+{"level":"info","message":"GET /api/auth/me","timestamp":"2026-04-29 08:00:33"}
+{"level":"info","message":"GET /api/auth/me","timestamp":"2026-04-29 08:00:33"}
+{"level":"info","message":"GET /api/coordinator/allocation/summary","timestamp":"2026-04-29 08:00:33"}
+{"level":"info","message":"GET /api/coordinator/allocation/summary","timestamp":"2026-04-29 08:00:33"}
+{"level":"info","message":"POST /api/coordinator/allocation/run-sequence","timestamp":"2026-04-29 08:02:51"}
+{"level":"error","message":"[SlotAlloc] Slot 2024-05-20_10:00:00 failed: slotExams is not defined","timestamp":"2026-04-29 08:02:51"}
+{"level":"error","message":"[SlotAlloc] Slot 2024-05-22_14:00:00 failed: slotExams is not defined","timestamp":"2026-04-29 08:02:51"}
+{"level":"info","message":"GET /api/coordinator/allocation/summary","timestamp":"2026-04-29 08:02:51"}
+{"level":"info","message":"GET /api/auth/me","timestamp":"2026-04-29 08:03:04"}
+{"level":"info","message":"GET /api/auth/me","timestamp":"2026-04-29 08:03:04"}
+{"level":"info","message":"GET /api/coordinator/allocation/summary","timestamp":"2026-04-29 08:03:04"}
+{"level":"info","message":"GET /api/coordinator/allocation/summary","timestamp":"2026-04-29 08:03:04"}
+{"level":"info","message":"POST /api/coordinator/allocation/run-sequence","timestamp":"2026-04-29 08:05:12"}
+{"level":"error","message":"[SlotAlloc] Slot 2024-05-20_10:00:00 failed: slotExams is not defined","timestamp":"2026-04-29 08:05:12"}
+{"level":"error","message":"[SlotAlloc] Slot 2024-05-22_14:00:00 failed: slotExams is not defined","timestamp":"2026-04-29 08:05:12"}
+{"level":"info","message":"GET /api/coordinator/allocation/summary","timestamp":"2026-04-29 08:05:12"}
+{"level":"info","message":"POST /api/coordinator/allocation/run-sequence","timestamp":"2026-04-29 08:07:47"}
+{"level":"error","message":"[SlotAlloc] Slot 2024-05-20_10:00:00 failed: slotExams is not defined","timestamp":"2026-04-29 08:07:47"}
+{"level":"error","message":"[SlotAlloc] Slot 2024-05-22_14:00:00 failed: slotExams is not defined","timestamp":"2026-04-29 08:07:47"}
+{"level":"info","message":"GET /api/coordinator/allocation/summary","timestamp":"2026-04-29 08:07:47"}
+{"level":"info","message":"GET /api/coordinator/allocation/summary","timestamp":"2026-04-29 08:08:58"}
+{"level":"info","message":"POST /api/coordinator/allocation/run-sequence","timestamp":"2026-04-29 08:09:52"}
+{"level":"error","message":"[SlotAlloc] Slot 2024-05-20_10:00:00 failed: slotExams is not defined","timestamp":"2026-04-29 08:09:52"}
+{"level":"error","message":"[SlotAlloc] Slot 2024-05-22_14:00:00 failed: slotExams is not defined","timestamp":"2026-04-29 08:09:52"}
+{"level":"info","message":"GET /api/coordinator/allocation/summary","timestamp":"2026-04-29 08:09:52"}
+{"level":"info","message":"GET /api/coordinator/students","timestamp":"2026-04-29 08:10:06"}
+{"level":"info","message":"GET /api/coordinator/students","timestamp":"2026-04-29 08:10:06"}
+{"level":"info","message":"GET /api/coordinator/faculty","timestamp":"2026-04-29 08:10:09"}
+{"level":"info","message":"GET /api/coordinator/preference-window","timestamp":"2026-04-29 08:10:19"}
+{"level":"info","message":"GET /api/coordinator/preference-window","timestamp":"2026-04-29 08:10:19"}
+{"level":"info","message":"GET /api/coordinator/faculty-preferences","timestamp":"2026-04-29 08:10:20"}
+{"level":"info","message":"GET /api/coordinator/faculty-preferences","timestamp":"2026-04-29 08:10:20"}
+{"level":"info","message":"GET /api/coordinator/allocation/summary","timestamp":"2026-04-29 08:10:21"}
+{"level":"info","message":"GET /api/coordinator/allocation/summary","timestamp":"2026-04-29 08:10:21"}
+{"level":"info","message":"GET /api/coordinator/allocation/summary","timestamp":"2026-04-29 08:10:33"}
+{"level":"info","message":"GET /api/coordinator/allocation/summary","timestamp":"2026-04-29 08:10:33"}
+{"level":"info","message":"GET /api/seating/f19dbb3c-ee45-41e9-b14a-7fec12d5fd23","timestamp":"2026-04-29 08:10:36"}
+{"level":"info","message":"GET /api/seating/f19dbb3c-ee45-41e9-b14a-7fec12d5fd23","timestamp":"2026-04-29 08:10:37"}
+{"level":"info","message":"GET /api/seating/94834db3-d9d7-49e2-99c2-5a11d194c3f3","timestamp":"2026-04-29 08:10:38"}
+{"level":"info","message":"GET /api/seating/f19dbb3c-ee45-41e9-b14a-7fec12d5fd23","timestamp":"2026-04-29 08:10:39"}
+{"level":"info","message":"GET /api/seating/94834db3-d9d7-49e2-99c2-5a11d194c3f3","timestamp":"2026-04-29 08:10:42"}
+{"level":"info","message":"GET /api/seating/c66c7416-d91d-4c15-8078-0cff490bad93","timestamp":"2026-04-29 08:10:43"}
+{"level":"info","message":"GET /api/seating/7b263f4e-18e5-4a98-b976-74e925858f23","timestamp":"2026-04-29 08:10:44"}
+{"level":"info","message":"GET /api/seating/024a18a1-0ad7-470c-8c58-0c905eaa5799","timestamp":"2026-04-29 08:10:47"}
+{"level":"info","message":"GET /api/seating/c665a270-196b-43fc-9b7c-7a174ee55a7a","timestamp":"2026-04-29 08:10:48"}
+{"level":"info","message":"GET /api/seating/f19dbb3c-ee45-41e9-b14a-7fec12d5fd23","timestamp":"2026-04-29 08:10:50"}
+{"level":"info","message":"POST /api/seating/generate/f19dbb3c-ee45-41e9-b14a-7fec12d5fd23","timestamp":"2026-04-29 08:10:55"}
+{"level":"error","message":"slotExams is not defined — POST /api/seating/generate/f19dbb3c-ee45-41e9-b14a-7fec12d5fd23","stack":"ReferenceError: slotExams is not defined\n    at runFacultyAssignmentForSlot (D:\\PBL\\emsss\\EMS\\EMS\\backend\\src\\services\\sequenceAllocationService.js:703:26)\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async runSlotAllocation (D:\\PBL\\emsss\\EMS\\EMS\\backend\\src\\services\\sequenceAllocationService.js:634:55)\n    at async Object.runSequenceAllocation (D:\\PBL\\emsss\\EMS\\EMS\\backend\\src\\services\\sequenceAllocationService.js:933:19)\n    at async generate (D:\\PBL\\emsss\\EMS\\EMS\\backend\\src\\controllers\\seatingController.js:8:20)","timestamp":"2026-04-29 08:10:55"}
+{"level":"info","message":"POST /api/seating/generate/f19dbb3c-ee45-41e9-b14a-7fec12d5fd23","timestamp":"2026-04-29 08:10:57"}
+{"level":"error","message":"slotExams is not defined — POST /api/seating/generate/f19dbb3c-ee45-41e9-b14a-7fec12d5fd23","stack":"ReferenceError: slotExams is not defined\n    at runFacultyAssignmentForSlot (D:\\PBL\\emsss\\EMS\\EMS\\backend\\src\\services\\sequenceAllocationService.js:703:26)\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async runSlotAllocation (D:\\PBL\\emsss\\EMS\\EMS\\backend\\src\\services\\sequenceAllocationService.js:634:55)\n    at async Object.runSequenceAllocation (D:\\PBL\\emsss\\EMS\\EMS\\backend\\src\\services\\sequenceAllocationService.js:933:19)\n    at async generate (D:\\PBL\\emsss\\EMS\\EMS\\backend\\src\\controllers\\seatingController.js:8:20)","timestamp":"2026-04-29 08:10:57"}
+{"level":"info","message":"GET /api/seating/f19dbb3c-ee45-41e9-b14a-7fec12d5fd23/export/pdf","timestamp":"2026-04-29 08:10:58"}
+{"level":"info","message":"GET /api/seating/94834db3-d9d7-49e2-99c2-5a11d194c3f3","timestamp":"2026-04-29 08:11:07"}
+{"level":"info","message":"GET /api/seating/94834db3-d9d7-49e2-99c2-5a11d194c3f3/export/pdf","timestamp":"2026-04-29 08:11:08"}
+{"level":"info","message":"GET /api/seating/94834db3-d9d7-49e2-99c2-5a11d194c3f3/export/pdf","timestamp":"2026-04-29 08:11:14"}
+{"level":"info","message":"GET /api/coordinator/preference-window","timestamp":"2026-04-29 08:12:17"}
+{"level":"info","message":"GET /api/coordinator/preference-window","timestamp":"2026-04-29 08:12:17"}
+{"level":"info","message":"GET /api/coordinator/faculty-preferences","timestamp":"2026-04-29 08:12:17"}
+{"level":"info","message":"GET /api/coordinator/faculty-preferences","timestamp":"2026-04-29 08:12:17"}
+{"level":"info","message":"GET /api/coordinator/rooms","timestamp":"2026-04-29 08:12:19"}
+{"level":"info","message":"GET /api/coordinator/rooms","timestamp":"2026-04-29 08:12:19"}
+{"level":"info","message":"GET /api/coordinator/preference-window","timestamp":"2026-04-29 08:12:29"}
+{"level":"info","message":"GET /api/coordinator/preference-window","timestamp":"2026-04-29 08:12:29"}
+{"level":"info","message":"GET /api/coordinator/faculty-preferences","timestamp":"2026-04-29 08:12:29"}
+{"level":"info","message":"GET /api/coordinator/faculty-preferences","timestamp":"2026-04-29 08:12:29"}
+{"level":"info","message":"Database synchronized successfully.","timestamp":"2026-04-29 08:21:34"}
+{"level":"info","message":"EMS Server running on port 5000 [development]","timestamp":"2026-04-29 08:21:34"}
+{"level":"info","message":"Database synchronized successfully.","timestamp":"2026-04-29 08:21:34"}
+{"level":"info","message":"GET /api/auth/me","timestamp":"2026-04-29 08:22:08"}
+{"level":"info","message":"GET /api/auth/me","timestamp":"2026-04-29 08:22:09"}
+{"level":"info","message":"GET /api/coordinator/allocation/summary","timestamp":"2026-04-29 08:22:09"}
+{"level":"info","message":"GET /api/coordinator/allocation/summary","timestamp":"2026-04-29 08:22:09"}
+{"level":"info","message":"GET /api/coordinator/stats","timestamp":"2026-04-29 08:22:36"}
+{"level":"info","message":"GET /api/coordinator/stats","timestamp":"2026-04-29 08:22:36"}
+{"level":"info","message":"GET /api/coordinator/rooms","timestamp":"2026-04-29 08:22:38"}
+{"level":"info","message":"GET /api/coordinator/rooms","timestamp":"2026-04-29 08:22:38"}
+{"level":"info","message":"GET /api/coordinator/preference-window","timestamp":"2026-04-29 08:24:09"}
+{"level":"info","message":"GET /api/coordinator/preference-window","timestamp":"2026-04-29 08:24:09"}
+{"level":"info","message":"GET /api/coordinator/faculty-preferences","timestamp":"2026-04-29 08:24:09"}
+{"level":"info","message":"GET /api/coordinator/faculty-preferences","timestamp":"2026-04-29 08:24:09"}

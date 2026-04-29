@@ -59,7 +59,7 @@ const Preferences = () => {
         reason: "Preferred Slot"
       });
       if (res.success) {
-        toast.success('Preference submitted! Awaiting coordinator approval.');
+        toast.success('Preference submitted and auto-approved!');
         setSelectedExam('');
         fetchData();
       }
@@ -125,11 +125,23 @@ const Preferences = () => {
                   className="w-full border border-stone-200 rounded-xl px-4 py-2.5 text-sm text-stone-800 bg-white focus:outline-none focus:ring-4 focus:ring-orange-500/10 focus:border-orange-500 transition-all"
                 >
                   <option value="" disabled>Choose an exam...</option>
-                  {exams.map(e => (
-                    <option key={e.id} value={e.id}>
-                      {e.subject?.code} — {e.subject?.name} · {e.date}
-                    </option>
-                  ))}
+                  {exams
+                    .filter(e => {
+                      // 1. Check if already preferred this exact exam
+                      const hasThisExam = myPrefs.some(p => p.exam_id === e.id);
+                      if (hasThisExam) return false;
+
+                      // 2. Check if already preferred ANOTHER exam on the SAME DAY
+                      const hasSameDay = myPrefs.some(p => p.exam?.date === e.date);
+                      if (hasSameDay) return false;
+
+                      return true;
+                    })
+                    .map(e => (
+                      <option key={e.id} value={e.id}>
+                        {e.subject?.code} — {e.subject?.name} · {e.date}
+                      </option>
+                    ))}
                 </select>
               </div>
 

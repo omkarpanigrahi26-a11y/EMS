@@ -45,23 +45,46 @@ const submitPreference = async (req, res, next) => {
     const { examId, reason } = req.body;
     const facultyId = req.user.id;
 
-    // Check if preference already exists
+    // 1. Fetch current exam details
+    const targetExam = await db.Exam.findByPk(examId);
+    if (!targetExam) {
+      return res.status(404).json({ success: false, message: 'Exam not found' });
+    }
+
+    // 2. Check if faculty already has an APPROVED preference on the SAME DAY
+    const sameDayPref = await db.Preference.findOne({
+      where: { faculty_id: facultyId, status: 'Approved' },
+      include: [{
+        model: db.Exam, as: 'exam',
+        where: { date: targetExam.date }
+      }]
+    });
+
+    if (sameDayPref && sameDayPref.exam_id !== examId) {
+      return res.status(400).json({ 
+        success: false, 
+        message: `You already have an approved preference for another exam on ${targetExam.date}. Limit: 1 per day.` 
+      });
+    }
+
+    // 3. Check if preference already exists for this exact exam
     const existing = await db.Preference.findOne({
       where: { faculty_id: facultyId, exam_id: examId }
     });
 
     if (existing) {
-      await existing.update({ reason, status: 'Pending' });
+      // Auto-approve even updates
+      await existing.update({ reason, status: 'Approved' });
     } else {
       await db.Preference.create({
         faculty_id: facultyId,
         exam_id: examId,
-        reason: reason,
-        status: 'Pending'
+        reason: reason || 'Preferred Slot',
+        status: 'Approved' // Auto-approve
       });
     }
 
-    res.json({ success: true, message: 'Preference submitted successfully' });
+    res.json({ success: true, message: 'Preference submitted and auto-approved!' });
   } catch (error) {
     next(error);
   }

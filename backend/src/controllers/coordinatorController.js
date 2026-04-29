@@ -573,44 +573,11 @@ const getFacultyPreferences = async (req, res, next) => {
       submittedAt: p.createdAt
     }));
 
-    // 2. Missing Submissions
-    const allFaculty = await db.User.findAll({
-      where: { role: 'faculty', is_active: true },
-      attributes: ['id', 'name', 'email', 'designation']
-    });
-
-    const submittedFacultyIds = new Set(submittedRaw.map(p => p.faculty_id));
-    const pending = allFaculty.filter(f => !submittedFacultyIds.has(f.id));
-
-    res.json({ success: true, submitted, pending });
+    res.json({ success: true, submitted });
   } catch (err) { next(err); }
 };
 
-const sendPreferenceReminder = async (req, res, next) => {
-  try {
-    const { facultyId } = req.body;
-    const faculty = await db.User.findByPk(facultyId);
-    if (!faculty) return res.status(404).json({ success: false, message: 'Faculty not found' });
-
-    const subject = `[Action Required] Submit Exam Duty Preferences`;
-    const html = `
-      <div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;">
-        <p>Dear <strong>${faculty.name}</strong>,</p>
-        <p>Please log in to the Exam Management System and submit your duty preferences.</p>
-        <p>The preference window is currently open, but will be closing soon prior to the allocation process.</p>
-        <p>Thank you.</p>
-      </div>
-    `;
-
-    await emailService.sendCustomEmail(faculty.email, subject, html);
-    
-    await db.ActivityLog.create({
-      user_id: req.user.id, action: 'SEND_PREFERENCE_REMINDER', entity: 'users', metadata: { facultyId }
-    });
-
-    res.json({ success: true, message: `Reminder sent to ${faculty.name}` });
-  } catch (err) { next(err); }
-};
+// Removed sendPreferenceReminder as per user request (preferences are optional)
 
 const resetIngestedData = async (req, res, next) => {
   try {

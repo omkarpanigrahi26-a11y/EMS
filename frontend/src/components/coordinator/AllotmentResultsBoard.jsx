@@ -229,7 +229,7 @@ const AllotmentResultsBoard = ({ examId, onComplete }) => {
                   : 'bg-white text-stone-500 border-stone-200 hover:border-stone-400'
               }`}
             >
-              {r.exam?.subject?.code || `Exam ${i+1}`}
+              {r?.exam?.subject?.code || `Exam ${i+1}`}
             </button>
           ))}
         </div>
@@ -250,33 +250,33 @@ const AllotmentResultsBoard = ({ examId, onComplete }) => {
 
           {/* Summary strip */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <SumCard icon={CheckCircle} label="Rooms Active"       value={currentResult.roomAssignmentLog?.length ?? 0} />
-            <SumCard icon={Users}       label="Primaries Assigned"  value={`${s.primaryAssigned}/${s.totalPrimaryNeeded}`} accent />
-            <SumCard icon={Zap}         label="Relievers Assigned"  value={`${s.relieversAssigned}/${s.relieversNeeded}`} />
-            <SumCard icon={ShieldCheck} label="Buffer Duties Used"  value={s.bufferUsed} accent={s.bufferUsed > 0} />
+            <SumCard icon={CheckCircle} label="Rooms Active"       value={currentResult?.roomAssignmentLog?.length ?? 0} />
+            <SumCard icon={Users}       label="Primaries Assigned"  value={`${s?.primaryAssigned ?? 0}/${s?.totalPrimaryNeeded ?? 0}`} accent />
+            <SumCard icon={Zap}         label="Relievers Assigned"  value={`${s?.relieversAssigned ?? 0}/${s?.relieversNeeded ?? 0}`} />
+            <SumCard icon={ShieldCheck} label="Buffer Duties Used"  value={s?.bufferUsed ?? 0} accent={s?.bufferUsed > 0} />
           </div>
 
           {/* Warnings (Density, Buffer) */}
-          {currentResult.seating?.densityOverride && (
+          {currentResult?.seating?.densityOverride && (
             <div className="flex items-start gap-4 bg-red-50 border border-red-200 rounded-2xl p-5">
               <AlertTriangle size={20} className="text-red-600 flex-shrink-0 mt-0.5" />
               <div>
                 <p className="font-bold text-red-800">2-Per-Bench Override Triggered</p>
                 <p className="text-sm text-red-600 font-medium mt-0.5">
                   Rooms exceeded standard capacity. These rooms are running at double density:&nbsp;
-                  <strong>{currentResult.seating.overrideRooms?.join(', ')}</strong>
+                  <strong>{currentResult?.seating?.overrideRooms?.join(', ')}</strong>
                 </p>
               </div>
             </div>
           )}
 
-          {s.bufferUsed > 0 && (
+          {s?.bufferUsed > 0 && (
             <div className="flex items-start gap-4 bg-orange-50 border border-orange-200 rounded-2xl p-5">
               <AlertTriangle size={20} className="text-orange-600 flex-shrink-0 mt-0.5" />
               <div>
                 <p className="font-bold text-orange-800">Emergency Buffer Activated</p>
                 <p className="text-sm text-orange-600 font-medium mt-0.5">
-                  {s.bufferUsed} assignment(s) were drawn from the 4-duty emergency reserve.
+                  {s?.bufferUsed} assignment(s) were drawn from the 4-duty emergency reserve.
                 </p>
               </div>
             </div>
@@ -322,7 +322,7 @@ const AllotmentResultsBoard = ({ examId, onComplete }) => {
           </div>
 
           {/* Reliever panel */}
-          {currentResult.relieverLog?.length > 0 && (
+          {currentResult?.relieverLog?.length > 0 && (
             <div className="bg-white border border-amber-200/60 rounded-2xl shadow-card overflow-hidden">
               <div className="px-8 py-5 border-b border-amber-100 flex items-center gap-2">
                 <Zap size={18} className="text-amber-600 fill-amber-400" />
@@ -333,7 +333,7 @@ const AllotmentResultsBoard = ({ examId, onComplete }) => {
               </div>
 
               <div className="divide-y divide-amber-50">
-                {currentResult.relieverLog.map((r, i) => (
+                {currentResult?.relieverLog?.map((r, i) => (
                   <div key={i} className={`flex items-center gap-5 px-8 py-4 ${r.from_buffer ? 'bg-orange-50/30' : ''}`}>
                     <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center font-black text-amber-700 flex-shrink-0">
                       {r.name?.charAt(0)}

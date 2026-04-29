@@ -119,15 +119,6 @@ const PreferenceReviewBoard = () => {
                 Total Entries: {data.submitted.length}
               </span>
             </div>
-            {data.submitted.some(p => p.status === 'Pending') && (
-              <button
-                onClick={handleApproveAll}
-                className="flex items-center gap-2 px-4 py-1.5 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 shadow-md shadow-emerald-600/20 text-xs font-bold transition-all"
-              >
-                <CheckCircle2 size={14} />
-                Approve All Pending
-              </button>
-            )}
           </div>
           
           <div className="overflow-x-auto flex-1">
@@ -161,30 +152,12 @@ const PreferenceReviewBoard = () => {
                       </span>
                     </td>
                     <td className="p-4">
-                      {pref.status === 'Pending' ? (
-                        <div className="flex gap-2">
-                          <button
-                            onClick={() => handleAction(pref.id, 'approve')}
-                            className="flex items-center gap-1 text-xs font-bold bg-amber-500 text-white px-3 py-1 rounded-lg hover:bg-amber-600 transition-colors shadow-sm"
-                          >
-                            <CheckCircle2 size={12} />
-                            Approve
-                          </button>
-                          <button
-                            onClick={() => handleAction(pref.id, 'reject')}
-                            className="text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-lg hover:bg-slate-200 transition-colors"
-                          >
-                            Reject
-                          </button>
-                        </div>
-                      ) : (
-                        <span className={`inline-flex items-center gap-1 text-xs font-black uppercase tracking-wider px-2 py-1 rounded-lg border ${
-                          pref.status === 'Approved' ? 'bg-emerald-50 text-emerald-700 border-emerald-100' : 'bg-red-50 text-red-700 border-red-100'
-                        }`}>
-                          {pref.status === 'Approved' ? <CheckCircle2 size={12} /> : <AlertCircle size={12} />}
-                          {pref.status}
-                        </span>
-                      )}
+                      <span className={`inline-flex items-center gap-1 text-xs font-black uppercase tracking-wider px-2 py-1 rounded-lg border ${
+                        pref.status === 'Approved' ? 'bg-emerald-50 text-emerald-700 border-emerald-100' : 'bg-red-50 text-red-700 border-red-100'
+                      }`}>
+                        {pref.status === 'Approved' ? <CheckCircle2 size={12} /> : <AlertCircle size={12} />}
+                        {pref.status}
+                      </span>
                     </td>
                   </tr>
                 )) : (
